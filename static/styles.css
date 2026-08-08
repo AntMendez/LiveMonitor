@@ -1,0 +1,126 @@
+:root {
+    --font-primary: "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-secondary: "JetBrains Mono", monospace, "Courier New";
+    --size-title: 2em;
+    --wieght-title: 600;
+
+    --bg: #F9F9F7;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: #dededb;
+    --color-text-input: black;
+    --color-primary: black;
+    --color-secondary: grey;
+    --color-bg-btn-reg: black;
+    --color-text-btn-reg: white;
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.55);
+    --card-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+}
+
+body {
+    /* border: 2px greenyellow solid; */
+    /* margin: 0; */
+    /* width: 100vh; */
+}
+
+/* Navbar y base generica para los html - INI */
+main {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1em 5em;
+    background: var(--card-bg);
+    border: 2px var(--card-border) solid;
+    border-radius: 1em;
+}
+
+.app-name {
+    margin: 0;
+    font-size: var(--size-title);
+    font-weight: var(--wieght-title);
+}
+
+.btn {
+    background: var(--card-bg);
+    border: 2px var(--card-border) solid;
+    border-radius: 1em;
+}
+
+/* .theme-toggle {
+    background: var(--card-bg);
+    border: 2px var(--card-border) solid;
+    border-radius: 1em;
+} */
+
+.card {
+    /* border: 2px blue solid; */
+    border: 2px var(--card-border) solid;
+    background: var(--card-bg);
+    border-radius: 2em;
+    margin: auto auto;
+    padding: 3em;
+    min-width: 40vw;
+}
+
+/* Navbar y base generica para los html - FIN */
+
+.eyebrow,
+.hint {
+    /* border: 2px green solid; */
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-style: italic;
+    color: var(--color-secondary);
+}
+
+.input-group {
+    margin: 1em 0;
+    /* border: 2px red solid; */
+    display: grid;
+    gap: 0.5em;
+}
+
+.label-input-username {
+    font-size: clamp(10px, 1.2em, 80px);
+    font-weight: 600;
+}
+
+#input-username {
+    padding: 1em 0.7em;
+    border-radius: 1em;
+    border: 2px var(--card-border) solid;
+    font-family: var(--font-secondary);
+    font-size: clamp(10px, 1em, 50px);
+    color: var(--color-text-input);
+}
+
+.btn-reg {
+    background: var(--color-bg-btn-reg);
+    color: var(--color-text-btn-reg);
+    font-size: clamp(10px, 1.2em, 80px);
+    padding: 1em 0;
+    font-weight: 600;
+}
+
+.btn-reg:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+.btn-reg:active {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
