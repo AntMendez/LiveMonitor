@@ -9,7 +9,28 @@ Sistema de dos páginas web que se comunican en tiempo real a través de un serv
 
 ## Cómo se conectan
 
-El servidor Flask actúa de puente. Recibe el nombre desde Registro (vía POST) y lo empuja en tiempo real hacia Monitor (vía SSE, una conexión que queda abierta escuchando).
+El servidor Flask actúa de puente. Recibe el nombre desde Registro (vía POST) y lo envia en tiempo real hacia Monitor (vía SSE, una conexión que queda abierta escuchando).
+
+## Estructura del proyecto
+
+```
+LiveMonitor/
+│
+├── server.py              ← backend Flask, corre con "python server.py"
+├── venv/                  ← entorno virtual
+│
+├── static/
+│   ├── styles.css
+│   ├── script.js
+│
+└── templates/
+    ├── monitor.html
+    └── registro.html
+```
+
+- **`server.py`**: define las rutas (`/monitor`, `/registro`, `/registrar`, `/eventos`) y la lógica del puente entre ambas páginas.
+- **`templates/`**: carpeta donde Flask busca los archivos HTML por defecto.
+- **`static/`**: carpeta donde Flask busca CSS y JS por defecto. 
 
 ## Cómo se ejecuta
 
@@ -28,7 +49,7 @@ Carpeta aislada con su propia instalación de Python y paquetes, para no ensucia
 
 **1. Crear el entorno** (parado en la carpeta del proyecto):
 ```bash
-python -m venv venv
+python3 -m venv venv
 ```
 
 **2. Activarlo:**
@@ -36,10 +57,6 @@ python -m venv venv
 - Windows (cmd):
   ```bash
   venv\Scripts\activate
-  ```
-- Windows (PowerShell):
-  ```bash
-  venv\Scripts\Activate.ps1
   ```
 - Mac/Linux:
   ```bash
