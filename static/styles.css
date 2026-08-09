@@ -3,6 +3,7 @@
     --font-secondary: "JetBrains Mono", monospace, "Courier New";
     --size-title: 2em;
     --wieght-title: 600;
+    --radius-pill: 0.7em;
 
     --bg: #F9F9F7;
     --card-bg: rgba(255, 255, 255, 0.7);
@@ -41,7 +42,7 @@ main {
 .navbar {
     display: flex;
     justify-content: space-between;
-    padding: 1em 5em;
+    padding: 1em 5vw;
     background: var(--card-bg);
     border: 2px var(--card-border) solid;
     border-radius: 1em;
@@ -49,7 +50,7 @@ main {
 
 .app-name {
     margin: 0;
-    font-size: var(--size-title);
+    font-size: clamp(30px, 2em, 30vw);
     font-weight: var(--wieght-title);
 }
 
@@ -123,4 +124,83 @@ main {
 .btn-reg:active {
     transform: translateY(0);
     filter: brightness(0.95);
+}
+
+/* MONITOR ini*/
+
+.monitor-card {
+    /* border: 2px greenyellow solid; */
+    /* border-radius: 2em; */
+    background: var(--card-bg);
+    margin: auto auto;
+    padding: 1em;
+    min-width: 50vw;
+}
+
+.header-card,
+.user-card {
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.header-card .title-header {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 0.4em 0;
+}
+
+.header-card .signal-live {
+    margin: auto 0;
+    font-weight: 600;
+    color: #4C9143;
+    background: #CAEAC7;
+    padding: 0.3em 0.5em;
+    border-radius: 2em;
+}
+
+.dot-live {
+    color: #e9f5e8;
+}
+
+/* List Users------------- */
+
+.list-users-card {
+    /* border: 2px greenyellow solid; */
+    /* border-radius: 1em; */
+}
+
+.user-card {
+    border: 1px var(--card-border) solid;
+    margin: 0;
+    padding: 0 1em;
+}
+
+.user-card:first-child {
+    border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+}
+
+.user-card:last-child {
+    border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+}
+
+.user-card button {
+    margin: auto 0;
+    background: var(--card-bg);
+    border: 2px var(--card-border) solid;
+    border-radius: 0.6em;
+    --size-btn-user: 2em;
+    width: var(--size-btn-user);
+    height: var(--size-btn-user);
+}
+
+.info-user {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+}
+
+.info-user .eyebrow {
+    font-size: 0.8em;
+    font-style: normal;
 }
