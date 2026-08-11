@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/static/styles.css">
+    <link rel="icon" type="image/svg" href="/static/registro.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <title>Registro</title>
+</head>
+
+<body>
+    <main>
+        <header class="navbar">
+            <!-- Buscar Icono -->
+            <p class="app-name"><i class="ti ti-login"></i> AppRegistro /_</p>
+            <button class="btn theme-toggle" type="button" aria-label="Cambiar tema"></button>
+        </header>
+
+        <section class="card registro-card">
+            <p class="eyebrow">LiveMonitor</p>
+
+            <div class="input-group">
+                <label class="label-input-username" for="input-username">Nombre de usuario</label>
+                <input type="text" id="input-username" placeholder="jhon_doe_dev">
+                <button type="button" class="btn btn-reg">
+                    Registrar usuario <span aria-hidden="true"> -></span>
+                </button>
+            </div>
+
+            <p class="hint">Se enviará al monitor en tiempo real</p>
+        </section>
+    </main>
+    <script src="/static/registro.js"></script>
+</body>
+
+</html>

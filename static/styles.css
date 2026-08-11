@@ -1,0 +1,255 @@
+:root {
+    /* Tipografía */
+    --font-primary: "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-secondary: "JetBrains Mono", monospace, "Courier New";
+
+    --fw-regular: 400;
+    --fw-medium: 600;
+
+    --fs-title: clamp(1.5rem, 2vw + 1rem, 2rem);
+    --fs-label: clamp(0.9rem, 1vw + 0.6rem, 1.2rem);
+    --fs-input: clamp(0.85rem, 0.8vw + 0.6rem, 1rem);
+    --fs-btn: clamp(0.85rem, 0.8vw + 0.6rem, 1.2rem);
+    --fs-eyebrow: 0.85rem;
+    --fs-header-title: 1.2rem;
+
+    /* Espaciado (base 1rem = 16px, escala responsiva) */
+    --space-2xs: 0.3rem;
+    --space-xs: 0.5rem;
+    --space-sm: 0.7rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 3rem;
+
+    /* Radios */
+    --radius-sm: 0.6em;
+    --radius-md: 1em;
+    --radius-lg: 2em;
+    --radius-pill: 0.7em;
+
+    /* Bordes: se mantienen en px a propósito.
+       Un hairline border no debe escalar con el zoom/viewport,
+       si no pierde su función de "línea fina" y se ve borroso o grueso. */
+    --border-width: 1px;
+    --border-width-strong: 2px;
+
+    /* Layout */
+    --card-width: min(90vw, 26rem);
+    --card-width-wide: min(90vw, 36rem);
+    --btn-icon-size: 2em;
+
+    /* Colores base (tema claro) */
+    --bg: #F9F9F7;
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: #dededb;
+
+    --color-text-primary: #111111;
+    --color-text-secondary: grey;
+    --color-text-input: black;
+
+    --color-bg-btn-reg: black;
+    --color-text-btn-reg: white;
+
+    --color-live-bg: #CAEAC7;
+    --color-live-text: #4C9143;
+    --color-live-dot: #4C9143;
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.55);
+    --card-border: rgba(255, 255, 255, 0.08);
+
+    --color-text-primary: #f1f5f9;
+    --color-text-secondary: #94a3b8;
+    --color-text-input: #f1f5f9;
+
+    --color-bg-btn-reg: #f1f5f9;
+    --color-text-btn-reg: #0f172a;
+
+    --color-live-bg: rgba(76, 145, 67, 0.2);
+    --color-live-text: #86d492;
+    --color-live-dot: #86d492;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+}
+
+body {
+    box-sizing: border-box;
+    /* margin: 0 5px ; */
+    background: var(--bg);
+    color: var(--color-text-primary);
+}
+
+/* Navbar y base genérica para los html - INI */
+main {
+    min-height: 95vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-md) 5vw;
+    background: var(--card-bg);
+    border: var(--border-width-strong) solid var(--card-border);
+    border-radius: var(--radius-md);
+}
+
+.app-name {
+    margin: 0;
+    font-size: var(--fs-title);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-primary);
+}
+
+.btn {
+    background: var(--card-bg);
+    border: var(--border-width-strong) solid var(--card-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+}
+
+.card {
+    border: var(--border-width-strong) solid var(--card-border);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    margin: auto;
+    padding: var(--space-xl);
+    width: var(--card-width-wide);
+}
+
+/* Navbar y base genérica para los html - FIN */
+
+.eyebrow,
+.hint {
+    margin: 0;
+    font-family: var(--font-secondary);
+    font-style: italic;
+    font-size: var(--fs-eyebrow);
+    color: var(--color-text-secondary);
+}
+
+.input-group {
+    margin: var(--space-md) 0;
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.label-input-username {
+    font-size: var(--fs-label);
+    font-weight: var(--fw-medium);
+    color: var(--color-text-primary);
+}
+
+#input-username {
+    padding: var(--space-md) var(--space-sm);
+    border-radius: var(--radius-md);
+    border: var(--border-width-strong) solid var(--card-border);
+    background: transparent;
+    font-family: var(--font-secondary);
+    font-size: var(--fs-input);
+    color: var(--color-text-input);
+}
+
+.btn-reg {
+    background: var(--color-bg-btn-reg);
+    color: var(--color-text-btn-reg);
+    font-size: var(--fs-btn);
+    padding: var(--space-md) 0;
+    font-weight: var(--fw-medium);
+    border-radius: var(--radius-md);
+    border: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn-reg:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.05);
+}
+
+.btn-reg:active {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
+
+/* MONITOR ini */
+
+.monitor-card {
+    border: var(--border-width-strong) solid var(--card-border);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    margin: auto;
+    padding: var(--space-lg);
+    width: var(--card-width-wide);
+    /* --card-height: min(30vh, 36rem); */
+    /* min-height: var(--card-height); */
+}
+
+.header-card,
+.user-card {
+    margin: var(--space-sm) 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.header-card .title-header {
+    font-size: var(--fs-header-title);
+    font-weight: var(--fw-medium);
+    margin: var(--space-2xs) 0;
+    color: var(--color-text-primary);
+}
+
+.header-card .signal-live {
+    margin: auto 0;
+    font-weight: var(--fw-medium);
+    color: var(--color-live-text);
+    background: var(--color-live-bg);
+    padding: var(--space-2xs) var(--space-xs);
+    border-radius: var(--radius-lg);
+}
+
+.dot-live {
+    color: var(--color-live-dot);
+}
+
+/* List Users ------------- */
+
+.user-card {
+    border: var(--border-width) solid var(--card-border);
+    margin: 0;
+    padding: 0 var(--space-md);
+}
+
+.user-card:first-child {
+    border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+}
+
+.user-card:last-child {
+    border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+}
+
+.user-card button {
+    margin: auto 0;
+    background: var(--card-bg);
+    border: var(--border-width-strong) solid var(--card-border);
+    border-radius: var(--radius-sm);
+    width: var(--btn-icon-size);
+    height: var(--btn-icon-size);
+    color: var(--color-text-primary);
+}
+
+.info-user {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.info-user .eyebrow {
+    font-size: 0.8em;
+    font-style: normal;
+}
