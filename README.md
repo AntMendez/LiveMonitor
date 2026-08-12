@@ -76,3 +76,11 @@ deactivate
 ```
 
 > Cada vez que se abra una terminal nueva para trabajar en el proyecto, hay que activar el venv de nuevo antes de correr `python server.py` o instalar algo con pip.
+
+## Correr en local y que se pueda acceder desde otro dispositivo en la red.
+```bash
+flask --app server run --host=0.0.0.0
+```
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.xxx.x.xx:5000 <-

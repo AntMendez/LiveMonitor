@@ -226,11 +226,13 @@ main {
 }
 
 .user-card:first-child {
-    border-radius: var(--radius-pill) var(--radius-pill) 0 0;
+    border-top-left-radius: var(--radius-pill);
+    border-top-right-radius: var(--radius-pill);
 }
 
 .user-card:last-child {
-    border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+    border-bottom-left-radius: var(--radius-pill);
+    border-bottom-right-radius: var(--radius-pill);
 }
 
 .user-card button {
