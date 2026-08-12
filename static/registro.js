@@ -18,4 +18,36 @@ btnThemeToggle.addEventListener("click", () => {
     aplicarTema(temaActual === "dark" ? "light" : "dark");
 })
 
+const URLRegitrar = "/registrar"
+const btnRegistro = document.getElementById("btn-register-user");
+const inputUsername = document.getElementById("input-username");
+let idNum = 0;
 
+async function registrarUsuario(id, userName, time) {
+    try {
+        const response = await fetch(URLRegitrar, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id, userName: userName, time: time })
+        })
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        const result = await response.json();
+        console.log('Success:', result);
+        idNum++;
+        inputUsername.value = "";
+        // inputUsername.focus();
+    } catch (error) {
+        console.error('Post creation failed:', error);
+    }
+}
+
+btnRegistro.addEventListener("click", () => {
+    let username = inputUsername.value;
+    if (!username) {
+        return
+    }
+    const time = new Date().toLocaleTimeString('es-AR');
+    registrarUsuario(idNum, username, time)
+})
